@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KARINA &amp; YUSHI — Wedding Reception Sticker Zine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       KARINA & YUSHI — K-POP Y2K DECO POSTER & STICKER COLLAGE
+       Inspired by Yushi Cookie House Deco Poster
+       ========================================================= */
+    :root {
+      --frame-pink: #F7AFC8;
+      --frame-pink-dark: #D96B96;
+      --sky-blue: #90DDFB;
+      --sky-blue-light: #B8EBFF;
+      --mint-pastel: #C3F2E8;
+      --butter-yellow: #FFF29C;
+      --butter-gold: #F2C94C;
+      --cookie-tan: #E8AE74;
+      --cookie-brown: #8B5738;
+      --outline-blue: #3C7DA8;
+      --ink-navy: #28466E;
+      --white-sticker: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Outer Pink Poster Frame */
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--frame-pink);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.45) 2px, transparent 2px);
+      background-size: 22px 22px;
+      color: var(--ink-navy);
+      min-height: 100vh;
+      padding: 12px;
+      overflow-x: hidden;
+    }
+
+    /* Inner Sky-Blue Diagonal-Striped Poster Canvas */
+    .poster-canvas {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto;
+      background-color: var(--sky-blue);
+      background-image:
+        repeating-linear-gradient(
+          -28deg,
+          rgba(255, 255, 255, 0.24) 0px,
+          rgba(255, 255, 255, 0.24) 16px,
+          transparent 16px,
+          transparent 36px
+        ),
+        radial-gradient(circle at 20% 25%, rgba(255, 242, 156, 0.45), transparent 42%),
+        radial-gradient(circle at 82% 72%, rgba(255, 198, 222, 0.48), transparent 45%);
+      border: 5px solid #FFFFFF;
+      border-radius: 30px;
+      box-shadow:
+        0 0 0 4px var(--frame-pink-dark),
+        0 20px 45px rgba(139, 87, 56, 0.22);
+      overflow: hidden;
+    }
+
+    /* Subtle Pastel Cookie House Watermark Backdrop */
+    .cookie-house-backdrop {
+      position: absolute;
+      top: 390px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 560px;
+      max-width: 95%;
+      opacity: 0.34;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top Poster Header Bar (like "★Yushi 0405" in reference) */
+    .poster-top-bar {
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(90deg, #F5A3C1 0%, #F9BDD3 50%, #F5A3C1 100%);
+      border-bottom: 4px solid #FFFFFF;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-star-tag {
+      background: var(--butter-yellow);
+      color: var(--ink-navy);
+      border: 2.5px solid var(--outline-blue);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 2px 0 var(--outline-blue);
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .poster-script-brand {
+      font-family: 'Bagel Fat One', cursive;
+      font-size: 1.25rem;
+      color: #FFFFFF;
+      text-shadow:
+        -2px -2px 0 var(--frame-pink-dark),
+         2px -2px 0 var(--frame-pink-dark),
+        -2px  2px 0 var(--frame-pink-dark),
+         2px  2px 0 var(--frame-pink-dark);
+      letter-spacing: 0.03em;
+    }
+
+    .date-stamp-badge {
+      background: var(--butter-yellow);
+      color: var(--frame-pink-dark);
+      font-family: 'Bagel Fat One', cursive;
+      font-size: 1.05rem;
+      padding: 2px 12px;
+      border-radius: 14px;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 3px 0 var(--frame-pink-dark);
+      transform: rotate(3deg);
+    }
+
+    /* =========================================================
+       PATTERNED BUBBLE TITLE SVG & STICKER ELEMENTS
+       ========================================================= */
+    .sticker-diecut {
+      filter:
+        drop-shadow(0 0 3px #FFFFFF)
+        drop-shadow(0 0 3px #FFFFFF)
+        drop-shadow(0 5px 8px rgba(40, 70, 110, 0.22));
+    }
+
+    .floating-sparkle {
+      position: absolute;
+      color: #FFFFFF;
+      font-weight: 900;
+      pointer-events: none;
+      z-index: 2;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+      animation: twinkleCross 2.4s ease-in-out infinite;
+    }
+
+    @keyframes twinkleCross {
+      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.7; }
+      50% { transform: scale(1.25) rotate(12deg); opacity: 1; }
+    }
+
+    @keyframes wobbleFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    /* =========================================================
+       COVER / SPLASH OVERLAY (DECO POSTER COVER)
+       ========================================================= */
+    .cover-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: var(--frame-pink);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.5) 2px, transparent 2px);
+      background-size: 20px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s;
+    }
+
+    .cover-overlay.opened {
+      opacity: 0;
+      transform: scale(1.05);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-poster-card {
+      position: relative;
+      max-width: 500px;
+      width: 100%;
+      background-color: var(--sky-blue);
+      background-image:
+        repeating-linear-gradient(
+          -28deg,
+          rgba(255, 255, 255, 0.26) 0px,
+          rgba(255, 255, 255, 0.26) 14px,
+          transparent 14px,
+          transparent 32px
+        );
+      border: 6px solid #FFFFFF;
+      border-radius: 34px;
+      box-shadow: 0 0 0 4px var(--frame-pink-dark), 0 22px 45px rgba(40, 70, 110, 0.28);
+      padding: 22px 18px 26px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .cover-pill-banner {
+      display: inline-block;
+      background: var(--outline-blue);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 0 rgba(40, 70, 110, 0.22);
+      transform: rotate(-2deg);
+      margin-bottom: 10px;
+    }
+
+    /* Circle Letter Badges ("유 우 시 의" style) */
+    .circle-char-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 6px 0 8px;
+    }
+
+    .char-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: 'Bagel Fat One', cursive;
+      font-size: 1.15rem;
+      color: var(--ink-navy);
+      border: 3px solid var(--outline-blue);
+      box-shadow: 0 0 0 3px #FFFFFF, 0 4px 0 var(--outline-blue);
+    }
+
+    .char-circle:nth-child(1) { background: var(--butter-yellow); transform: rotate(-6deg); }
+    .char-circle:nth-child(2) { background: #FFD4E5; transform: rotate(4deg); }
+    .char-circle:nth-child(3) { background: var(--mint-pastel); transform: rotate(-4deg); }
+    .char-circle:nth-child(4) { background: #E5D9FF; transform: rotate(6deg); }
+    .char-circle:nth-child(5) { background: var(--butter-yellow); transform: rotate(-3deg); }
+
+    .cover-title-svg {
+      width: 100%;
+      max-width: 410px;
+      height: auto;
+      margin: 2px auto;
+      display: block;
+      animation: wobbleFloat 3s ease-in-out infinite;
+    }
+
+    .cover-deco-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 6px 0 12px;
+    }
+
+    .cover-cat-sticker {
+      width: 112px;
+      height: 112px;
+      animation: wobbleFloat 2.5s ease-in-out infinite;
+    }
+
+    .speech-bubble-sticker {
+      position: relative;
+      background: #FFFFFF;
+      border: 3.5px solid var(--outline-blue);
+      border-radius: 22px;
+      padding: 10px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+      box-shadow: 0 0 0 3px #FFFFFF, 0 5px 0 var(--outline-blue);
+      text-align: left;
+      transform: rotate(2deg);
+    }
+
+    .speech-bubble-sticker::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 8px 12px 8px 0;
+      border-style: solid;
+      border-color: transparent var(--outline-blue) transparent transparent;
+    }
+
+    .guest-sticker-box {
+      background: #FFF9DB;
+      border: 3px dashed var(--cookie-brown);
+      border-radius: 20px;
+      padding: 10px 16px;
+      margin: 0 auto 16px;
+      max-width: 360px;
+      box-shadow: 0 0 0 4px #FFFFFF;
+      transform: rotate(-1deg);
+    }
+
+    .guest-sticker-box span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--cookie-brown);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .guest-sticker-box strong {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--ink-navy);
+    }
+
+    .btn-deco-ribbon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(180deg, #569CD6 0%, #3C7DA8 100%);
+      color: #FFFFFF;
+      font-family: 'Bagel Fat One', cursive;
+      font-size: 1.12rem;
+      letter-spacing: 0.04em;
+      padding: 13px 32px;
+      border-radius: 999px;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 6px 0 var(--ink-navy), 0 10px 20px rgba(40, 70, 110, 0.25);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-deco-ribbon:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .btn-deco-ribbon:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--ink-navy);
+    }
+
+    /* =========================================================
+       FLOATING MUSIC PLAYER PILL
+       ========================================================= */
+    .music-widget {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 15px 7px 7px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 3.5px solid var(--outline-blue);
+      box-shadow: 0 0 0 4px var(--butter-yellow), 0 8px 20px rgba(40, 70, 110, 0.25);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .music-widget.hidden {
+      opacity: 0;
+      transform: translateY(24px);
+      pointer-events: none;
+    }
+
+    .music-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid var(--outline-blue);
+      background: linear-gradient(135deg, var(--butter-yellow), #FFD4E5);
+      color: var(--ink-navy);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    .music-btn.playing .disc-spin {
+      animation: spinDisc 4s linear infinite;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .music-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.18;
+    }
+
+    .music-tag {
+      font-size: 0.6rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: var(--frame-pink-dark);
+    }
+
+    .music-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+    }
+
+    .equalizer {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 15px;
+    }
+
+    .equalizer span {
+      width: 3.5px;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--outline-blue);
+      animation: eqBar 0.7s ease-in-out infinite alternate;
+    }
+
+    .equalizer span:nth-child(2) { animation-delay: 0.18s; background: var(--frame-pink-dark); }
+    .equalizer span:nth-child(3) { animation-delay: 0.35s; background: var(--butter-gold); }
+    .equalizer span:nth-child(4) { animation-delay: 0.12s; background: #4AC3B0; }
+
+    .equalizer.paused span {
+      animation-play-state: paused;
+      height: 4px;
+    }
+
+    @keyframes eqBar {
+      from { height: 4px; }
+      to { height: 15px; }
+    }
+
+    /* =========================================================
+       COLLAGE SECTIONS INSIDE POSTER CANVAS
+       ========================================================= */
+    .main-content.locked {
+      height: 85vh;
+      overflow: hidden;
+    }
+
+    .collage-section {
+      position: relative;
+      z-index: 5;
+      padding: 44px 22px;
+    }
+
+    /* Tilted Die-Cut Sticker Cards */
+    .deco-sticker-panel {
+      position: relative;
+      background: rgba(255, 255, 255, 0.96);
+      border: 4px solid var(--outline-blue);
+      border-radius: 30px;
+      padding: 28px 22px;
+      box-shadow:
+        0 0 0 6px #FFFFFF,
+        0 12px 26px rgba(40, 70, 110, 0.18);
+    }
+
+    .tilt-left { transform: rotate(-1.2deg); }
+    .tilt-right { transform: rotate(1.2deg); }
+
+    /* Corner Stickers */
+    .corner-sticker-tl {
+      position: absolute;
+      top: -22px;
+      left: -12px;
+      z-index: 8;
+    }
+
+    .corner-sticker-tr {
+      position: absolute;
+      top: -24px;
+      right: -10px;
+      z-index: 8;
+    }
+
+    .corner-sticker-bl {
+      position: absolute;
+      bottom: -20px;
+      left: -10px;
+      z-index: 8;
+    }
+
+    .corner-sticker-br {
+      position: absolute;
+      bottom: -22px;
+      right: -10px;
+      z-index: 8;
+    }
+
+    /* Hero Poster Collage */
+    .hero-collage {
+      text-align: center;
+      padding-top: 26px;
+    }
+
+    .hero-event-pill {
+      display: inline-block;
+      background: var(--outline-blue);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 7px 20px;
+      border-radius: 999px;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 0 rgba(40, 70, 110, 0.25);
+      transform: rotate(-2deg);
+      margin-bottom: 12px;
+    }
+
+    .main-bubble-banner {
+      width: 100%;
+      max-width: 650px;
+      height: auto;
+      margin: 4px auto 12px;
+      display: block;
+    }
+
+    .collage-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1fr;
+      align-items: center;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    /* Polaroid / Star-Frame Couple Cards */
+    .star-photo-frame {
+      position: relative;
+      background: #FFFFFF;
+      border: 4px solid var(--outline-blue);
+      border-radius: 26px;
+      padding: 16px 12px 14px;
+      box-shadow: 0 0 0 5px #FFFFFF, 0 10px 20px rgba(40, 70, 110, 0.18);
+      text-align: center;
+    }
+
+    .frame-karina {
+      background: linear-gradient(180deg, #FFE4EF 0%, #FFFFFF 65%);
+      transform: rotate(-3deg);
+    }
+
+    .frame-yushi {
+      background: linear-gradient(180deg, #D5F7F0 0%, #FFFFFF 65%);
+      transform: rotate(3deg);
+    }
+
+    .frame-tag {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 2.5px solid var(--outline-blue);
+      margin-bottom: 6px;
+    }
+
+    .tag-pink { background: var(--frame-pink); color: #FFFFFF; text-shadow: 1px 1px 0 var(--frame-pink-dark); }
+    .tag-mint { background: var(--mint-pastel); color: var(--ink-navy); }
+
+    .star-photo-frame h3 {
+      font-family: 'Bagel Fat One', cursive;
+      font-size: 1.55rem;
+      color: var(--ink-navy);
+      letter-spacing: 0.03em;
+      margin-top: 4px;
+    }
+
+    .star-photo-frame p {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #547299;
+      margin-top: 2px;
+    }
+
+    /* Center Countdown Sticker Cluster */
+    .center-countdown-cluster {
+      position: relative;
+      z-index: 6;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .cd-sticker {
+      border: 3px solid var(--outline-blue);
+      border-radius: 18px;
+      padding: 10px 4px;
+      box-shadow: 0 0 0 3px #FFFFFF, 0 5px 0 var(--outline-blue);
+    }
+
+    .cd-sticker:nth-child(1) { background: var(--butter-yellow); transform: rotate(-3deg); }
+    .cd-sticker:nth-child(2) { background: #FFD4E5; transform: rotate(2deg); }
+    .cd-sticker:nth-child(3) { background: var(--mint-pastel); transform: rotate(-2deg); }
+    .cd-sticker:nth-child(4) { background: #E5D9FF; transform: rotate(3deg); }
+
+    .cd-sticker span {
+      display: block;
+      font-family: 'Bagel Fat One', cursive;
+      font-size: 1.55rem;
+      color: var(--ink-navy);
+      line-height: 1.1;
+    }
+
+    .cd-sticker small {
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--ink-navy);
+    }
+
+    /* Ribbon Banner ("おいしいクッキー" style) */
+    .ribbon-banner-wrap {
+      display: inline-block;
+      position: relative;
+      background: #4E93C4;
+      color: #FFFFFF;
+      padding: 9px 28px;
+      border-radius: 14px;
+      border: 3.5px solid #FFFFFF;
+      box-shadow: 0 5px 0 var(--ink-navy);
+      transform: rotate(-1.5deg);
+      margin-top: 8px;
+    }
+
+    .ribbon-banner-wrap span {
+      font-family: 'Bagel Fat One', cursive;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      text-shadow: 2px 2px 0 var(--ink-navy);
+    }
+
+    /* =========================================================
+       SECULAR LYRIC & WISH NOTE COLLAGE
+       ========================================================= */
+    .lyric-collage-box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #FFFDF2;
+      border: 4px dashed var(--cookie-tan);
+      border-radius: 28px;
+      padding: 26px 22px;
+      box-shadow: 0 0 0 6px #FFFFFF, 0 12px 25px rgba(139, 87, 56, 0.16);
+      text-align: center;
+      position: relative;
+      transform: rotate(0.8deg);
+    }
+
+    .lyric-quote {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.18rem, 3vw, 1.52rem);
+      font-weight: 700;
+      color: var(--ink-navy);
+      line-height: 1.45;
+      margin: 12px 0 8px;
+    }
+
+    .lyric-sub {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #567399;
+    }
+
+    /* =========================================================
+       EVENT DETAILS TICKET / COOKIE PASS COLLAGE
+       ========================================================= */
+    .section-sticker-heading {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-sticker-heading h2 {
+      display: inline-block;
+      font-family: 'Bagel Fat One', cursive;
+      font-size: clamp(1.65rem, 4.5vw, 2.3rem);
+      color: var(--ink-navy);
+      background: var(--butter-yellow);
+      padding: 6px 26px;
+      border-radius: 999px;
+      border: 4px solid var(--outline-blue);
+      box-shadow: 0 0 0 5px #FFFFFF, 0 6px 0 var(--outline-blue);
+      transform: rotate(-1.5deg);
+    }
+
+    .ticket-card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: repeating-linear-gradient(
+        0deg,
+        #FFFFFF 0px,
+        #FFFFFF 26px,
+        #F2FAFF 26px,
+        #F2FAFF 28px
+      );
+      border: 4px solid var(--outline-blue);
+      border-radius: 30px;
+      padding: 28px 22px;
+      box-shadow: 0 0 0 6px #FFFFFF, 0 14px 28px rgba(40, 70, 110, 0.2);
+      position: relative;
+      transform: rotate(-0.8deg);
+    }
+
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .ticket-pill {
+      background: #FFF9DB;
+      border: 3px solid var(--outline-blue);
+      border-radius: 20px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .ticket-pill.mint-bg { background: var(--mint-pastel); }
+    .ticket-pill.pink-bg { background: #FFE2EE; grid-column: 1 / -1; }
+
+    .ticket-pill label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--frame-pink-dark);
+      margin-bottom: 2px;
+    }
+
+    .ticket-pill strong {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--ink-navy);
+    }
+
+    .ticket-pill p {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #49678E;
+      margin-top: 2px;
+    }
+
+    .ticket-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn-sticker-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--ink-navy);
+      border: 3px solid var(--outline-blue);
+      box-shadow: 0 0 0 3px #FFFFFF, 0 4px 0 var(--outline-blue);
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .btn-sticker-action.sky { background: var(--sky-blue-light); }
+    .btn-sticker-action.pink { background: #FFD4E5; }
+
+    .btn-sticker-action:hover {
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================
+       RSVP & WISHES GUESTBOOK COLLAGE
+       ========================================================= */
+    .rsvp-collage-card {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .wish-form {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 16px;
+      border: 3px solid var(--outline-blue);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--frame-pink-dark);
+    }
+
+    .wishes-list {
+      display: grid;
+      gap: 10px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .wish-sticker-item {
+      background: #FFFDF5;
+      border: 2.5px solid var(--outline-blue);
+      border-left: 8px solid var(--frame-pink);
+      border-radius: 16px;
+      padding: 10px 14px;
+    }
+
+    .wish-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+
+    .wish-top strong {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink-navy);
+    }
+
+    .wish-status-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--mint-pastel);
+      border: 2px solid var(--outline-blue);
+      color: var(--ink-navy);
+    }
+
+    .wish-sticker-item p {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #4D6A91;
+    }
+
+    /* Footer */
+    .poster-footer {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 26px 18px 96px;
+      background: linear-gradient(180deg, transparent 0%, rgba(247, 175, 200, 0.45) 100%);
+    }
+
+    .footer-sign {
+      font-family: 'Bagel Fat One', cursive;
+      font-size: 1.9rem;
+      color: #FFFFFF;
+      text-shadow:
+        -2.5px -2.5px 0 var(--outline-blue),
+         2.5px -2.5px 0 var(--outline-blue),
+        -2.5px  2.5px 0 var(--outline-blue),
+         2.5px  2.5px 0 var(--outline-blue),
+         0 5px 0 var(--frame-pink-dark);
+      margin: 8px 0;
+    }
+
+    @media (max-width: 760px) {
+      .collage-stage {
+        grid-template-columns: 1fr;
+      }
+      .frame-karina, .frame-yushi {
+        max-width: 310px;
+        margin: 0 auto;
+      }
+      .ticket-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       COVER OVERLAY: Y2K STICKER COLLAGE SPLASH
+       ========================================================= -->
+  <div id="coverOverlay" class="cover-overlay">
+    <div class="cover-poster-card">
+      <!-- Floating Cross Sparkles -->
+      <span class="floating-sparkle" style="top:14px; left:22px; font-size:1.3rem;">+</span>
+      <span class="floating-sparkle" style="top:26px; right:26px; font-size:1.4rem; animation-delay:0.6s;">✦</span>
+      <span class="floating-sparkle" style="bottom:65px; left:24px; font-size:1.3rem; animation-delay:1.1s;">+</span>
+
+      <!-- Top Event Pill -->
+      <div class="cover-pill-banner">2027 WEDDING RECEPTION INVITATION</div>
+
+      <!-- Circle Character Badges ("유 우 시 의" style) -->
+      <div class="circle-char-row" aria-hidden="true">
+        <div class="char-circle">W</div>
+        <div class="char-circle">I</div>
+        <div class="char-circle">C</div>
+        <div class="char-circle">H</div>
+        <div class="char-circle">U</div>
+      </div>
+
+      <!-- Patterned Bubble Title SVG (Stripe-filled Bubble Letters + White Sticker Diecut) -->
+      <svg viewBox="0 0 540 165" class="cover-title-svg sticker-diecut" role="img" aria-label="Karina and Yushi">
+        <defs>
+          <pattern id="pastelCandyStripes" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+            <rect x="0" y="0" width="8" height="24" fill="#FFD1E3" />
+            <rect x="8" y="0" width="8" height="24" fill="#FFF3A1" />
+            <rect x="16" y="0" width="8" height="24" fill="#BFF3E8" />
+          </pattern>
+        </defs>
+        <!-- Outer White Die-Cut Stroke -->
+        <text x="270" y="72" text-anchor="middle" font-family="'Bagel Fat One', cursive" font-size="64" stroke="#FFFFFF" stroke-width="20" stroke-linejoin="round" fill="#FFFFFF">
+          KARINA &amp;
+        </text>
+        <text x="270" y="142" text-anchor="middle" font-family="'Bagel Fat One', cursive" font-size="68" stroke="#FFFFFF" stroke-width="20" stroke-linejoin="round" fill="#FFFFFF">
+          YUSHI
+        </text>
+        <!-- Blue Outline + Striped Candy Fill -->
+        <text x="270" y="72" text-anchor="middle" font-family="'Bagel Fat One', cursive" font-size="64" stroke="#3C7DA8" stroke-width="8" stroke-linejoin="round" fill="url(#pastelCandyStripes)">
+          KARINA &amp;
+        </text>
+        <text x="270" y="142" text-anchor="middle" font-family="'Bagel Fat One', cursive" font-size="68" stroke="#3C7DA8" stroke-width="8" stroke-linejoin="round" fill="url(#pastelCandyStripes)">
+          YUSHI
+        </text>
+      </svg>
+
+      <!-- Winged Cat Cookie Mascot + Speech Bubble -->
+      <div class="cover-deco-row">
+        <svg viewBox="0 0 150 140" class="cover-cat-sticker sticker-diecut" aria-hidden="true">
+          <!-- Wings -->
+          <path d="M36,78 C12,62 8,92 34,94" fill="#FFFFFF" stroke="#3C7DA8" stroke-width="4" stroke-linejoin="round" />
+          <path d="M114,78 C138,62 142,92 116,94" fill="#FFFFFF" stroke="#3C7DA8" stroke-width="4" stroke-linejoin="round" />
+          <!-- Cat Body & Ears -->
+          <path d="M40,52 L34,22 L60,38 Q75,34 90,38 L116,22 L110,52 C122,66 120,104 96,112 L54,112 C30,104 28,66 40,52 Z" fill="#FFFFFF" stroke="#3C7DA8" stroke-width="4.5" stroke-linejoin="round" />
+          <!-- Inner Ears -->
+          <polygon points="41,45 38,30 53,39" fill="#FFD4E5" />
+          <polygon points="109,45 112,30 97,39" fill="#FFD4E5" />
+          <!-- Eyes & Whisker Mouth -->
+          <circle cx="56" cy="68" r="4.5" fill="#28466E" />
+          <circle cx="94" cy="68" r="4.5" fill="#28466E" />
+          <ellipse cx="47" cy="76" rx="6" ry="3.5" fill="#FF9BC2" opacity="0.7" />
+          <ellipse cx="103" cy="76" rx="6" ry="3.5" fill="#FF9BC2" opacity="0.7" />
+          <path d="M67,74 Q71,79 75,74 Q79,79 83,74" fill="none" stroke="#28466E" stroke-width="3" stroke-linecap="round" />
+          <!-- Cookie Held by Paws -->
+          <circle cx="95" cy="96" r="14" fill="#E8AE74" stroke="#8B5738" stroke-width="3.5" />
+          <circle cx="90" cy="92" r="2.2" fill="#8B5738" />
+          <circle cx="100" cy="95" r="2.2" fill="#8B5738" />
+          <circle cx="93" cy="102" r="2.2" fill="#8B5738" />
+          <!-- Paws -->
+          <ellipse cx="64" cy="98" rx="9" ry="7" fill="#FFFFFF" stroke="#3C7DA8" stroke-width="3.5" />
+          <ellipse cx="83" cy="98" rx="8" ry="6.5" fill="#FFFFFF" stroke="#3C7DA8" stroke-width="3.5" />
+        </svg>
+
+        <div class="speech-bubble-sticker">
+          <div>★ Jan 1, 2027 • 20:00 JST</div>
+          <div style="color:#D96B96; font-size:0.8rem; margin-top:2px;">@ Nissan Stadium, Japan</div>
+        </div>
+      </div>
+
+      <!-- Guest Name Tag -->
+      <div class="guest-sticker-box">
+        <span>Special Pass For</span>
+        <strong id="guestName">Honored Guest</strong>
+      </div>
+
+      <!-- Ribbon CTA Button -->
+      <button id="openInvitationBtn" class="btn-deco-ribbon">
+        <span>★ OPEN INVITATION ★</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FLOATING MUSIC CONTROLLER
+       ========================================================= -->
+  <div id="musicWidget" class="music-widget hidden">
+    <button id="musicToggleBtn" class="music-btn playing" title="Play / Pause Music" aria-label="Toggle Music">
+      <div class="disc-spin">★</div>
+    </button>
+    <div class="music-info">
+      <span class="music-tag">NOW PLAYING</span>
+      <span class="music-title">BOY MEETS GIRL — NCT WISH</span>
+    </div>
+    <div class="equalizer" id="equalizer">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- Local MP3: Boy Meets Girl — NCT WISH -->
+  <audio id="bgAudio" loop preload="metadata" playsinline>
+    <source src="./Boy Meets Girl - NCT WISH.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- =========================================================
+       MAIN POSTER CANVAS
+       ========================================================= -->
+  <div class="poster-canvas">
+    <!-- Top Pink Poster Header Bar -->
+    <header class="poster-top-bar">
+      <div class="top-bar-left">
+        <span class="mini-star-tag">★ NISSAN STADIUM</span>
+        <span class="mini-star-tag" style="background:#FFD4E5;">20:00 JST</span>
+      </div>
+      <div class="top-bar-right">
+        <span class="poster-script-brand">★ Karina &amp; Yushi</span>
+        <span class="date-stamp-badge">0101</span>
+      </div>
+    </header>
+
+    <!-- Floating Crosses & Sparkles -->
+    <span class="floating-sparkle" style="top:90px; left:28px; font-size:1.5rem;">+</span>
+    <span class="floating-sparkle" style="top:160px; right:34px; font-size:1.6rem; animation-delay:0.5s;">✦</span>
+    <span class="floating-sparkle" style="top:540px; left:24px; font-size:1.4rem; animation-delay:1s;">+</span>
+    <span class="floating-sparkle" style="top:860px; right:28px; font-size:1.5rem; animation-delay:0.7s;">+</span>
+
+    <!-- Pastel Cookie House Backdrop Illustration (like reference center backdrop) -->
+    <svg viewBox="0 0 500 420" class="cookie-house-backdrop" aria-hidden="true">
+      <!-- House Roof -->
+      <polygon points="250,35 60,185 440,185" fill="#F4C79B" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+      <polygon points="250,35 60,185 440,185" fill="#F4C79B" stroke="#C78A58" stroke-width="8" stroke-linejoin="round" />
+      <!-- House Body -->
+      <rect x="95" y="185" width="310" height="205" rx="18" fill="#FCE3C8" stroke="#FFFFFF" stroke-width="12" />
+      <rect x="95" y="185" width="310" height="205" rx="18" fill="#FCE3C8" stroke="#C78A58" stroke-width="7" />
+      <!-- Heart Window on Gable -->
+      <path d="M250,145 C235,125 215,135 225,152 L250,175 L275,152 C285,135 265,125 250,145 Z" fill="#F28BB2" />
+      <!-- Windows -->
+      <rect x="135" y="225" width="75" height="80" rx="10" fill="#FFFFFF" stroke="#C78A58" stroke-width="5" />
+      <line x1="172" y1="225" x2="172" y2="305" stroke="#C78A58" stroke-width="4" />
+      <line x1="135" y1="265" x2="210" y2="265" stroke="#C78A58" stroke-width="4" />
+      <rect x="290" y="225" width="75" height="80" rx="10" fill="#FFFFFF" stroke="#C78A58" stroke-width="5" />
+      <line x1="327" y1="225" x2="327" y2="305" stroke="#C78A58" stroke-width="4" />
+      <line x1="290" y1="265" x2="365" y2="265" stroke="#C78A58" stroke-width="4" />
+    </svg>
+
+    <main id="mainContent" class="main-content locked">
+      <!-- =========================================================
+           SECTION 1: HERO COLLAGE STAGE
+           ========================================================= -->
+      <section class="collage-section hero-collage">
+        <div class="hero-event-pill">2027.01.01 WEDDING RECEPTION • YOKOHAMA</div>
+
+        <!-- Circle Character Row -->
+        <div class="circle-char-row" aria-hidden="true">
+          <div class="char-circle">W</div>
+          <div class="char-circle">I</div>
+          <div class="char-circle">C</div>
+          <div class="char-circle">H</div>
+          <div class="char-circle">U</div>
+        </div>
+
+        <!-- Giant Striped Bubble Title SVG -->
+        <svg viewBox="0 0 760 130" class="main-bubble-banner sticker-diecut" role="img" aria-label="Karina & Yushi">
+          <defs>
+            <pattern id="heroCandyStripes" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+              <rect x="0" y="0" width="9.3" height="28" fill="#FFD1E3" />
+              <rect x="9.3" y="0" width="9.3" height="28" fill="#FFF3A1" />
+              <rect x="18.6" y="0" width="9.4" height="28" fill="#BFF3E8" />
+            </pattern>
+          </defs>
+          <text x="380" y="96" text-anchor="middle" font-family="'Bagel Fat One', cursive" font-size="82" stroke="#FFFFFF" stroke-width="24" stroke-linejoin="round" fill="#FFFFFF">
+            KARINA &amp; YUSHI
+          </text>
+          <text x="380" y="96" text-anchor="middle" font-family="'Bagel Fat One', cursive" font-size="82" stroke="#3C7DA8" stroke-width="9" stroke-linejoin="round" fill="url(#heroCandyStripes)">
+            KARINA &amp; YUSHI
+          </text>
+        </svg>
+
+        <!-- 3-Column Overlapping Sticker Collage -->
+        <div class="collage-stage">
+          <!-- Left Card: Karina -->
+          <div class="star-photo-frame frame-karina">
+            <!-- Pink Swirl Doodle SVG -->
+            <svg width="46" height="46" viewBox="0 0 60 60" class="corner-sticker-tl sticker-diecut" aria-hidden="true">
+              <path d="M12,42 C18,12 46,16 40,36 C35,50 18,44 26,28 C32,18 48,26 48,46" fill="none" stroke="#F28BB2" stroke-width="6" stroke-linecap="round" />
+            </svg>
+            <span class="frame-tag tag-pink">★ THE BRIDE</span>
+            <!-- Karina Star WICHU Sticker -->
+            <svg viewBox="0 0 130 120" width="106" height="98" style="display:block; margin:4px auto;">
+              <path d="M65,12 L79,40 L110,45 L88,66 L93,97 L65,82 L37,97 L42,66 L20,45 L51,40 Z" fill="#FFD4E5" stroke="#3C7DA8" stroke-width="5" stroke-linejoin="round" />
+              <polygon points="55,16 65,5 75,16" fill="#FFF29C" stroke="#3C7DA8" stroke-width="2.5" />
+              <circle cx="53" cy="57" r="5" fill="#28466E" />
+              <circle cx="51.5" cy="55.5" r="1.8" fill="#FFFFFF" />
+              <circle cx="77" cy="57" r="5" fill="#28466E" />
+              <circle cx="75.5" cy="55.5" r="1.8" fill="#FFFFFF" />
+              <ellipse cx="44" cy="64" rx="5" ry="2.8" fill="#F28BB2" />
+              <ellipse cx="86" cy="64" rx="5" ry="2.8" fill="#F28BB2" />
+              <ellipse cx="65" cy="64" rx="4" ry="2.8" fill="#FFAE42" stroke="#28466E" stroke-width="2" />
+            </svg>
+            <h3>Karina</h3>
+            <p>Shining Star of the Night</p>
+          </div>
+
+          <!-- Center Card: Countdown & Ribbon -->
+          <div class="deco-sticker-panel center-countdown-cluster">
+            <!-- Shooting Star Sticker Top Left -->
+            <svg width="64" height="52" viewBox="0 0 80 60" class="corner-sticker-tl sticker-diecut" aria-hidden="true">
+              <path d="M36,34 Q55,26 74,34 L70,46 Q52,38 34,44 Z" fill="#90DDFB" stroke="#3C7DA8" stroke-width="3" />
+              <path d="M34,38 Q53,30 72,38" fill="none" stroke="#FFF29C" stroke-width="4" />
+              <polygon points="24,10 30,22 44,24 34,33 36,46 24,40 12,46 14,33 4,24 18,22" fill="#FFF29C" stroke="#3C7DA8" stroke-width="3.5" stroke-linejoin="round" />
+            </svg>
+
+            <!-- Gingham Star Sticker Bottom Right -->
+            <svg width="56" height="56" viewBox="0 0 70 70" class="corner-sticker-br sticker-diecut" aria-hidden="true">
+              <polygon points="35,6 43,23 62,26 48,39 52,58 35,49 18,58 22,39 8,26 27,23" fill="#CFF5EE" stroke="#3C7DA8" stroke-width="4" stroke-linejoin="round" />
+            </svg>
+
+            <p style="font-family:'Fredoka',sans-serif; font-weight:700; color:#3C7DA8; font-size:0.95rem;">
+              Together with family &amp; friends, we invite you to celebrate our reception!
+            </p>
+
+            <div class="countdown-grid">
+              <div class="cd-sticker">
+                <span id="cd-days">00</span>
+                <small>Days</small>
+              </div>
+              <div class="cd-sticker">
+                <span id="cd-hours">00</span>
+                <small>Hours</small>
+              </div>
+              <div class="cd-sticker">
+                <span id="cd-mins">00</span>
+                <small>Mins</small>
+              </div>
+              <div class="cd-sticker">
+                <span id="cd-secs">00</span>
+                <small>Secs</small>
+              </div>
+            </div>
+
+            <div class="ribbon-banner-wrap">
+              <span>★ THE SWEETEST WISH ★</span>
+            </div>
+          </div>
+
+          <!-- Right Card: Yushi -->
+          <div class="star-photo-frame frame-yushi">
+            <!-- Stamp 0101 Badge Top Right -->
+            <div class="corner-sticker-tr" style="background:#FFD4E5; border:3px solid #3C7DA8; border-radius:12px; padding:4px 8px; box-shadow:0 0 0 3px #FFFFFF; font-family:'Bagel Fat One',cursive; font-size:0.78rem; color:#28466E; transform:rotate(8deg);">
+              0101<br/><span style="font-family:'Fredoka',sans-serif; font-size:0.62rem;">WISH</span>
+            </div>
+            <span class="frame-tag tag-mint">★ THE GROOM</span>
+            <!-- Yushi Star WICHU Sticker -->
+            <svg viewBox="0 0 130 120" width="106" height="98" style="display:block; margin:4px auto;">
+              <path d="M65,12 L79,40 L110,45 L88,66 L93,97 L65,82 L37,97 L42,66 L20,45 L51,40 Z" fill="#CFF5EE" stroke="#3C7DA8" stroke-width="5" stroke-linejoin="round" />
+              <polygon points="65,81 55,76 55,86" fill="#FFF29C" stroke="#3C7DA8" stroke-width="2" />
+              <polygon points="65,81 75,76 75,86" fill="#FFF29C" stroke="#3C7DA8" stroke-width="2" />
+              <circle cx="53" cy="57" r="5" fill="#28466E" />
+              <circle cx="51.5" cy="55.5" r="1.8" fill="#FFFFFF" />
+              <circle cx="77" cy="57" r="5" fill="#28466E" />
+              <circle cx="75.5" cy="55.5" r="1.8" fill="#FFFFFF" />
+              <ellipse cx="44" cy="64" rx="5" ry="2.8" fill="#F28BB2" />
+              <ellipse cx="86" cy="64" rx="5" ry="2.8" fill="#F28BB2" />
+              <ellipse cx="65" cy="64" rx="4" ry="2.8" fill="#FFAE42" stroke="#28466E" stroke-width="2" />
+            </svg>
+            <h3>Yushi</h3>
+            <p>Warmest Heart &amp; Smile</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 2: SECULAR SONG LYRIC & LOVE NOTE STICKER
+           ========================================================= -->
+      <section class="collage-section">
+        <div class="lyric-collage-box">
+          <!-- Winged Heart Sticker Top Center -->
+          <svg width="96" height="44" viewBox="0 0 120 55" style="margin:-44px auto 4px; display:block;" class="sticker-diecut" aria-hidden="true">
+            <path d="M44,28 C20,10 8,32 36,38" fill="#FFFFFF" stroke="#3C7DA8" stroke-width="4" stroke-linejoin="round" />
+            <path d="M76,28 C100,10 112,32 84,38" fill="#FFFFFF" stroke="#3C7DA8" stroke-width="4" stroke-linejoin="round" />
+            <path d="M60,22 C52,12 40,18 46,29 L60,43 L74,29 C80,18 68,12 60,22 Z" fill="#FFD4E5" stroke="#3C7DA8" stroke-width="4" stroke-linejoin="round" />
+          </svg>
+
+          <span class="mini-star-tag" style="background:#FFF29C;">♪ WICHU — NCT WISH</span>
+          <blockquote class="lyric-quote">
+            “Like a shooting star crossing the night sky, every wish we made led us right to each other.<br/>
+            Hold my hand — let’s make our brightest wish come true together!”
+          </blockquote>
+          <p class="lyric-sub">
+            Two hearts, one dream, and a lifetime of laughter, music, and adventure side by side.
+          </p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 3: RECEPTION PASS & LOCATION
+           ========================================================= -->
+      <section class="collage-section">
+        <div class="section-sticker-heading">
+          <h2>★ SAVE THE DATE ★</h2>
+        </div>
+
+        <div class="ticket-card">
+          <!-- Cookie Badge Top Right -->
+          <div class="corner-sticker-tr" style="background:#E8AE74; border:3.5px solid #8B5738; border-radius:999px; padding:6px 14px; box-shadow:0 0 0 4px #FFFFFF; font-family:'Bagel Fat One',cursive; font-size:0.82rem; color:#FFFFFF; text-shadow:1px 1px 0 #8B5738; transform:rotate(7deg);">
+            RECEPTION PASS
+          </div>
+
+          <div class="ticket-grid">
+            <div class="ticket-pill">
+              <label>Date</label>
+              <strong>Friday, January 1, 2027</strong>
+            </div>
+            <div class="ticket-pill mint-bg">
+              <label>Time</label>
+              <strong>20:00 JST — Onwards</strong>
+            </div>
+            <div class="ticket-pill pink-bg">
+              <label>Venue</label>
+              <strong>Nissan Stadium</strong>
+              <p>3300 Kozukuecho, Kohoku Ward, Yokohama, Kanagawa, Japan</p>
+            </div>
+          </div>
+
+          <div class="ticket-actions">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Nissan+Stadium+Yokohama+Japan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-sticker-action sky"
+            >
+              📍 Open Google Maps
+            </a>
+            <button id="saveCalendarBtn" class="btn-sticker-action pink">
+              📅 Save to Calendar
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 4: RSVP & WISH WALL
+           ========================================================= -->
+      <section class="collage-section">
+        <div class="section-sticker-heading">
+          <h2 style="background:#FFD4E5;">✦ SEND A WISH ✦</h2>
+        </div>
+
+        <div class="deco-sticker-panel rsvp-collage-card tilt-right">
+          <form id="wishForm" class="wish-form">
+            <div class="form-group">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" placeholder="Write your name..." required />
+            </div>
+            <div class="form-group">
+              <label for="attendance">RSVP Status</label>
+              <select id="attendance">
+                <option value="Attending">Joyfully Attending</option>
+                <option value="Maybe">Tentative</option>
+                <option value="Unable to Attend">Unable to Attend</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="wishMessage">Your Message for Karina &amp; Yushi</label>
+              <textarea id="wishMessage" rows="3" placeholder="Drop your sweetest wishes here..." required></textarea>
+            </div>
+            <button type="submit" class="btn-deco-ribbon" style="width:100%;">
+              <span>★ POST STICKER WISH ★</span>
+            </button>
+          </form>
+
+          <div class="wishes-list" id="wishesList"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Poster Footer -->
+    <footer class="poster-footer">
+      <p style="font-weight:800; color:#28466E; font-size:0.95rem;">
+        See you under the lights of Nissan Stadium!
+      </p>
+      <div class="footer-sign">Karina &amp; Yushi</div>
+      <span class="mini-star-tag">★ 01.01.2027 • 20:00 JST • YOKOHAMA, JAPAN ★</span>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. URL Guest Personalization (?to=Name)
+      const params = new URLSearchParams(window.location.search);
+      const toGuest = params.get("to");
+      if (toGuest && toGuest.trim() !== "") {
+        document.getElementById("guestName").textContent = toGuest.trim();
+      }
+
+      // 2. Music Engine: local MP3 — Boy Meets Girl (NCT WISH)
+      const bgAudio = document.getElementById("bgAudio");
+      const musicWidget = document.getElementById("musicWidget");
+      const musicToggleBtn = document.getElementById("musicToggleBtn");
+      const equalizer = document.getElementById("equalizer");
+
+      let isPlaying = false;
+
+      function updateMusicUI(playing) {
+        isPlaying = playing;
+        if (playing) {
+          musicToggleBtn.classList.add("playing");
+          equalizer.classList.remove("paused");
+        } else {
+          musicToggleBtn.classList.remove("playing");
+          equalizer.classList.add("paused");
+        }
+      }
+
+      async function startMusic() {
+        musicWidget.classList.remove("hidden");
+        try {
+          bgAudio.volume = 0.85;
+          await bgAudio.play();
+          updateMusicUI(true);
+        } catch (err) {
+          updateMusicUI(false);
+          console.warn("Audio could not be played. Check that the MP3 is beside index.html.", err);
+        }
+      }
+
+      musicToggleBtn.addEventListener("click", async () => {
+        if (isPlaying) {
+          bgAudio.pause();
+          updateMusicUI(false);
+        } else {
+          try {
+            await bgAudio.play();
+            updateMusicUI(true);
+          } catch (err) {
+            updateMusicUI(false);
+            console.warn("Audio playback failed.", err);
+          }
+        }
+      });
+
+      bgAudio.addEventListener("ended", () => updateMusicUI(false));
+      bgAudio.addEventListener("pause", () => {
+        if (!bgAudio.ended) updateMusicUI(false);
+      });
+      bgAudio.addEventListener("play", () => updateMusicUI(true));
+
+      // 3. Open Invitation
+      const coverOverlay = document.getElementById("coverOverlay");
+      const mainContent = document.getElementById("mainContent");
+      document.getElementById("openInvitationBtn").addEventListener("click", () => {
+        coverOverlay.classList.add("opened");
+        mainContent.classList.remove("locked");
+        startMusic();
+      });
+
+      // 4. Countdown to Jan 1, 2027 20:00 JST (UTC+9)
+      const targetDate = new Date("2027-01-01T20:00:00+09:00").getTime();
+      function updateCountdown() {
+        const diff = targetDate - Date.now();
+        if (diff <= 0) return;
+        document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+        document.getElementById("cd-hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+        document.getElementById("cd-mins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+        document.getElementById("cd-secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 5. Save to Calendar (.ics — 20:00 JST = 11:00 UTC)
+      document.getElementById("saveCalendarBtn").addEventListener("click", () => {
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "BEGIN:VEVENT",
+          "DTSTART:20270101T110000Z",
+          "DTEND:20270101T140000Z",
+          "SUMMARY:Wedding Reception of Karina & Yushi",
+          "LOCATION:Nissan Stadium, 3300 Kozukuecho, Kohoku Ward, Yokohama, Kanagawa, Japan",
+          "DESCRIPTION:Wedding Reception of Karina & Yushi — January 1, 2027 at 20:00 JST",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "Karina-Yushi-Reception.ics";
+        a.click();
+      });
+
+      // 6. Sticker Wish Wall
+      const wishForm = document.getElementById("wishForm");
+      const wishesList = document.getElementById("wishesList");
+      const defaultWishes = [
+        {
+          name: "NCT WISH & aespa Crew",
+          status: "Joyfully Attending",
+          message: "Happy Wedding Karina & Yushi! Wishing you the sweetest forever together!"
+        },
+        {
+          name: "Yokohama Guests",
+          status: "Joyfully Attending",
+          message: "Can’t wait for January 1st at Nissan Stadium! Congratulations!"
+        }
+      ];
+
+      function esc(str) {
+        return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      }
+
+      function renderWishes() {
+        const items = JSON.parse(localStorage.getItem("karina_yushi_deco_wishes") || "null") || defaultWishes;
+        wishesList.innerHTML = "";
+        items.forEach(item => {
+          const div = document.createElement("div");
+          div.className = "wish-sticker-item";
+          div.innerHTML = `
+            <div class="wish-top">
+              <strong>${esc(item.name)}</strong>
+              <span class="wish-status-pill">${esc(item.status)}</span>
+            </div>
+            <p>${esc(item.message)}</p>
+          `;
+          wishesList.appendChild(div);
+        });
+      }
+
+      wishForm.addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("senderName").value.trim();
+        const status = document.getElementById("attendance").value;
+        const message = document.getElementById("wishMessage").value.trim();
+        if (!name || !message) return;
+        const items = JSON.parse(localStorage.getItem("karina_yushi_deco_wishes") || "null") || [...defaultWishes];
+        items.unshift({ name, status, message });
+        localStorage.setItem("karina_yushi_deco_wishes", JSON.stringify(items));
+        wishForm.reset();
+        renderWishes();
+      });
+
+      renderWishes();
+    });
+  </script>
+</body>
+</html>
